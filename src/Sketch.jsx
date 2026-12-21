@@ -21,10 +21,10 @@ export function InkFilters() {
   );
 }
 
-/** A presenter's corner: a projector screen on its stand, a plant, and a hand waving the slide on. */
+/** A presenter's corner: a projector screen on its stand and a plant. */
 export function PresentingSketch(props) {
   return (
-    <svg viewBox="0 0 300 176" className="sketch" aria-hidden="true" focusable="false" {...props}>
+    <svg viewBox="0 10 190 162" className="sketch" aria-hidden="true" focusable="false" {...props}>
       <g fill="none" stroke="#000" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" filter="url(#ink)">
         {/* Screen roll and frame, the top drawn twice. */}
         <path d="M34 26 L160 24 M35 30 L159 28.5 M33 23.5 L33.5 32 M160.5 22.5 L160 30.5" />
@@ -44,23 +44,9 @@ export function PresentingSketch(props) {
         <path d="M21.5 113 c8 -7 15 -9 17 -6 c-2 6 -9 8 -17 6" />
         <path d="M21 101 c-6 -8 -6 -15 -2 -17 c4 4 4 11 2 17" />
         <path d="M14 124 l-3 2 M29 116 l3 -1" strokeWidth="0.9" />
-        {/* The hand, open, mid-wave. */}
-        <path
-          d="M224 136 C222 124 216 110 214 100 C210 94 202 86 198 79 C196 74 201 72 205 75 C210 80 215 86 220 89
-             L219 51 C219 45 227 44 228 50 L230 82
-             L232 42 C232.5 36 241 36 241.5 42 L241 81
-             L244 48 C245 42 253 43 253 49 L251 86
-             L256 64 C257 59 265 60 264.5 66 L259 100
-             C258 112 254 124 252 136"
-        />
-        <path d="M223 138 C232 140 244 140 253 137.5" />
-        <path d="M222 100 c6 3 14 4 22 2 M225 109 c5 2 11 2 15 0" strokeWidth="0.8" />
-        {/* Motion lines beside it. */}
-        <path d="M272 52 q8 14 0 30 M281 44 q12 22 0 46" />
-        <path d="M188 60 q-6 10 0 20" strokeWidth="0.9" />
         {/* The floor, and a few scratches on it. */}
-        <path d="M4 160 C60 158 118 162 170 159 S256 157 296 160" />
-        <path d="M58 165 l12 -1.5 M128 166 l15 -1 M206 165 l9 1 M244 166 l14 -1.5" strokeWidth="0.8" />
+        <path d="M4 160 C50 158 100 162 140 159 S176 158 186 160" />
+        <path d="M40 165 l12 -1.5 M128 166 l15 -1 M164 165 l9 1" strokeWidth="0.8" />
       </g>
     </svg>
   );

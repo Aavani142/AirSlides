@@ -4,7 +4,7 @@
  * black ink on paper, every line by a slightly unsteady hand.
  */
 const SLIDES = [
-  { title: "airslides", body: "Stand in front of your laptop camera\nand present with your hand: wave, point\nand draw in the air.", art: "wave" },
+  { title: "airslides", body: "Stand in front of your laptop camera\nand present with your hand: wave, point\nand draw in the air.", art: null },
   { title: "swipe to change slides", body: "Wave your hand to the left, quickly,\nfor the next slide. Wave right to go back.\nOpen hand or one finger, both work.", art: "swipe" },
   { title: "point for the laser", body: "Hold one finger up and a red dot\nfollows it. It leaves no mark,\nand it aims the pen.", art: "laser" },
   { title: "pinch to draw", body: "Touch thumb and index finger together\nand move. Circle it, box it or underline it:\nthe shape comes out clean.", art: "draw" },
@@ -82,25 +82,6 @@ function pen(seed) {
   return { line, ellipse, rect, arrow, wobble };
 }
 
-/** An open hand, fingers up, centred on (0, 0): the same hand as the app's sketch. */
-function hand(ctx, scale = 1) {
-  ctx.save();
-  ctx.scale(scale, scale);
-  ctx.translate(-230, -90);
-  const outline = new Path2D(
-    "M224 136 C222 124 216 110 214 100 C210 94 202 86 198 79 C196 74 201 72 205 75 C210 80 215 86 220 89 " +
-      "L219 51 C219 45 227 44 228 50 L230 82 L232 42 C232.5 36 241 36 241.5 42 L241 81 " +
-      "L244 48 C245 42 253 43 253 49 L251 86 L256 64 C257 59 265 60 264.5 66 L259 100 " +
-      "C258 112 254 124 252 136",
-  );
-  ctx.lineWidth /= scale;
-  ctx.stroke(outline);
-  ctx.translate(1.2, 0.8);
-  ctx.globalAlpha = 0.45;
-  ctx.stroke(outline);
-  ctx.restore();
-}
-
 function art(ctx, kind, n) {
   const p = pen(97 + n * 31);
   ctx.save();
@@ -109,31 +90,16 @@ function art(ctx, kind, n) {
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   ctx.strokeStyle = INK;
-  if (kind === "wave") {
-    hand(ctx, 2.6);
-    ctx.lineWidth = 5;
-    for (const r of [150, 205]) {
-      ctx.beginPath();
-      ctx.arc(40, -30, r, -0.55, 0.35);
-      ctx.stroke();
-    }
-  } else if (kind === "swipe") {
-    hand(ctx, 2.2);
-    ctx.lineWidth = 5;
-    p.arrow(ctx, 180, 170, -220, 170);
+  if (kind === "swipe") {
+    p.arrow(ctx, 220, 0, -220, 0);
   } else if (kind === "laser") {
-    ctx.save();
-    ctx.translate(-40, 60);
-    ctx.rotate(-0.35);
-    hand(ctx, 2.2);
-    ctx.restore();
-    const glow = ctx.createRadialGradient(150, -220, 0, 150, -220, 70);
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 90);
     glow.addColorStop(0, "rgba(255,240,230,1)");
     glow.addColorStop(0.25, "rgba(216,50,30,1)");
     glow.addColorStop(1, "rgba(216,50,30,0)");
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(150, -220, 70, 0, Math.PI * 2);
+    ctx.arc(0, 0, 90, 0, Math.PI * 2);
     ctx.fill();
   } else if (kind === "draw") {
     ctx.strokeStyle = RED;
