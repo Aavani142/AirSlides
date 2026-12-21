@@ -394,7 +394,6 @@ export default function App() {
             <li>{penName}</li>
             <li>{hasInk ? `${strokes.current[index].length} marks here` : "no marks here"}</li>
           </ul>
-          <p className="byline">airslides, on this computer only</p>
 
           <div className={`cam ${camOn ? "is-on" : ""} ${camOn && hands.handSeen && hands.control ? "has-hand" : ""}`}>
             <div className="cam-screen">

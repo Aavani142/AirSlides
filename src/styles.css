@@ -393,17 +393,10 @@ label {
   background: var(--ink);
 }
 
-.byline {
-  margin: 14px 0 0;
-  text-align: right;
-  font: 400 12px var(--note);
-  color: var(--faded);
-}
-
 /* ---------------------------------------------------------------- camera */
 
 .cam {
-  margin-top: 14px;
+  margin-top: 26px;
 }
 .cam-screen {
   position: relative;
