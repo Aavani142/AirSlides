@@ -4,6 +4,8 @@ Present your slides with your hand. Stand in front of your laptop camera and wav
 
 Hand tracking runs in the browser on your own computer. Nothing from the camera is uploaded.
 
+![AirSlides: a slide in a hand-drawn frame, with the gesture guide and camera panel beside it](docs/screenshot.png)
+
 ## Gestures
 
 | Gesture | What it does |
